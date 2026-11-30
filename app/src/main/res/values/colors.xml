@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#F5F8F5</color>
+    <color name="evergreen">#245C45</color>
+    <color name="moss">#47765C</color>
+    <color name="white">#FFFFFF</color>
+
+    <color name="text_primary">#171717</color>
+    <color name="text_secondary">#555555</color>
+
+    <color name="input_background">#FFFFFF</color>
+    <color name="input_border">#C8D6CC</color>
+
+    <color name="button_green">#245C45</color>
+    <color name="button_green_pressed">#194532</color>
+</resources>
