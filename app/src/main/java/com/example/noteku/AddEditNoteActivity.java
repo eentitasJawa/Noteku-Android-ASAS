@@ -1,4 +1,3 @@
-
 package com.example.noteku;
 
 import android.os.Bundle;
@@ -20,7 +19,7 @@ public class AddEditNoteActivity extends AppCompatActivity {
     private DatabaseHelper databaseHelper;
     private SessionManager sessionManager;
 
-    private int userId;
+    private long userId;
     private int noteId = -1;
 
     @Override

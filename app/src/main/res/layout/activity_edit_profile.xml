@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="28dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="NoteKu."
+            android:textColor="@color/evergreen"
+            android:textSize="32sp"
+            android:fontFamily="@font/poppins_bold"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Perbarui informasi akun Anda."
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            android:fontFamily="@font/poppins_regular"
+            android:layout_marginBottom="24dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Edit Profile"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp"
+            android:fontFamily="@font/poppins_semibold"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:text="Username"
+            style="@style/FormLabel"/>
+
+        <EditText
+            android:id="@+id/etUsername"
+            style="@style/FormInput"
+            android:hint="Username"
+            android:inputType="text"/>
+
+        <TextView
+            android:text="Nama Lengkap"
+            style="@style/FormLabel"/>
+
+        <EditText
+            android:id="@+id/etNama"
+            style="@style/FormInput"
+            android:hint="Nama Lengkap"
+            android:inputType="textPersonName"/>
+
+        <TextView
+            android:text="Nomor Telepon"
+            style="@style/FormLabel"/>
+
+        <EditText
+            android:id="@+id/etTelepon"
+            style="@style/FormInput"
+            android:hint="Nomor Telepon"
+            android:inputType="phone"/>
+
+        <TextView
+            android:text="Email"
+            style="@style/FormLabel"/>
+
+        <EditText
+            android:id="@+id/etEmail"
+            style="@style/FormInput"
+            android:hint="Email"
+            android:inputType="textEmailAddress"/>
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_button"
+            android:backgroundTint="@null"
+            android:text="Simpan Perubahan"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:fontFamily="@font/poppins_semibold"/>
+
+    </LinearLayout>
+</ScrollView>

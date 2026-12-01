@@ -12,8 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class RegisterActivity extends AppCompatActivity {
 
-    private EditText etName, etUsername, etEmail;
-    private EditText etPassword, etConfirmPassword;
+    private EditText etUsername, etNama, etTelepon, etEmail, etPassword;
     private Button btnRegister;
     private TextView tvLogin;
 
@@ -26,87 +25,80 @@ public class RegisterActivity extends AppCompatActivity {
 
         databaseHelper = new DatabaseHelper(this);
 
-        etName = findViewById(R.id.etName);
         etUsername = findViewById(R.id.etUsername);
+        etNama = findViewById(R.id.etNama);
+        etTelepon = findViewById(R.id.etTelepon);
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
-        etConfirmPassword = findViewById(R.id.etConfirmPassword);
-
         btnRegister = findViewById(R.id.btnRegister);
         tvLogin = findViewById(R.id.tvLogin);
 
-        btnRegister.setOnClickListener(v -> registerUser());
+        btnRegister.setOnClickListener(v -> register());
 
-        tvLogin.setOnClickListener(v -> {
-            startActivity(new Intent(this, LoginActivity.class));
-            finish();
-        });
+        if (tvLogin != null) {
+            tvLogin.setOnClickListener(v -> finish());
+        }
     }
 
-    private void registerUser() {
-        String name = etName.getText().toString().trim();
+    private void register() {
         String username = etUsername.getText().toString().trim();
-        String email = etEmail.getText().toString().trim().toLowerCase();
+        String nama = etNama.getText().toString().trim();
+        String telepon = etTelepon.getText().toString().trim();
+        String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString();
-        String confirmPassword = etConfirmPassword.getText().toString();
 
-        if (name.isEmpty() || username.isEmpty() ||
-                email.isEmpty() || password.isEmpty() ||
-                confirmPassword.isEmpty()) {
-            Toast.makeText(this,
-                    "Semua kolom wajib diisi",
+        if (username.isEmpty() || nama.isEmpty() || telepon.isEmpty() ||
+                email.isEmpty() || password.isEmpty()) {
+
+            Toast.makeText(this, "Semua kolom wajib diisi",
                     Toast.LENGTH_SHORT).show();
             return;
         }
 
         if (username.contains(" ")) {
-            etUsername.setError("Username tidak boleh memakai spasi");
+            etUsername.setError("Username tidak boleh mengandung spasi");
+            etUsername.requestFocus();
             return;
         }
 
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()
-                || !email.endsWith("@email.com")) {
-            etEmail.setError("Email harus menggunakan @email.com");
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            etEmail.setError("Format email tidak valid");
+            etEmail.requestFocus();
             return;
         }
 
-        if (password.length() < 8) {
-            etPassword.setError("Password minimal 8 karakter");
+        if (telepon.length() < 9) {
+            etTelepon.setError("Nomor telepon minimal 9 digit");
+            etTelepon.requestFocus();
             return;
         }
 
-        if (!password.equals(confirmPassword)) {
-            etConfirmPassword.setError("Password tidak cocok");
-            return;
-        }
-
-        if (databaseHelper.isEmailRegistered(email)) {
-            etEmail.setError("Email sudah terdaftar");
+        if (password.length() < 4) {
+            etPassword.setError("Password minimal 4 karakter");
+            etPassword.requestFocus();
             return;
         }
 
         if (databaseHelper.isUsernameRegistered(username)) {
             etUsername.setError("Username sudah digunakan");
+            etUsername.requestFocus();
             return;
         }
 
-        String passwordHash = DatabaseHelper.hashPassword(password);
+        if (databaseHelper.isEmailRegistered(email)) {
+            etEmail.setError("Email sudah terdaftar");
+            etEmail.requestFocus();
+            return;
+        }
 
         boolean success = databaseHelper.registerUser(
-                name,
-                username,
-                email,
-                passwordHash
+                username, nama, email, password, telepon
         );
 
         if (success) {
-            Toast.makeText(this,
-                    "Registrasi berhasil! Silakan login.",
+            Toast.makeText(this, "Registrasi berhasil! Silakan login.",
                     Toast.LENGTH_LONG).show();
-
-            startActivity(new Intent(this, LoginActivity.class));
             finish();
-
         } else {
             Toast.makeText(this,
                     "Registrasi gagal. Silakan coba lagi.",

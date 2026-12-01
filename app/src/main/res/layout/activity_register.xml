@@ -27,34 +27,24 @@
             android:textColor="@color/moss"
             android:textSize="13sp"
             android:fontFamily="@font/poppins_regular"
-            android:layout_marginBottom="30dp"/>
+            android:layout_marginBottom="24dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Create Account"
             android:textColor="@color/text_primary"
-            android:textSize="25sp"
+            android:textSize="24sp"
             android:fontFamily="@font/poppins_semibold"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Fill in your details to get started."
+            android:text="Isi data Anda untuk membuat akun baru."
             android:textColor="@color/text_secondary"
             android:textSize="12sp"
             android:fontFamily="@font/poppins_regular"
-            android:layout_marginBottom="24dp"/>
-
-        <TextView
-            android:text="Full Name"
-            style="@style/FormLabel"/>
-
-        <EditText
-            android:id="@+id/etName"
-            style="@style/FormInput"
-            android:hint="Enter your full name"
-            android:inputType="textPersonName"/>
+            android:layout_marginBottom="20dp"/>
 
         <TextView
             android:text="Username"
@@ -63,8 +53,28 @@
         <EditText
             android:id="@+id/etUsername"
             style="@style/FormInput"
-            android:hint="Choose a username"
+            android:hint="Masukkan username"
             android:inputType="text"/>
+
+        <TextView
+            android:text="Nama Lengkap"
+            style="@style/FormLabel"/>
+
+        <EditText
+            android:id="@+id/etNama"
+            style="@style/FormInput"
+            android:hint="Masukkan nama lengkap"
+            android:inputType="textPersonName"/>
+
+        <TextView
+            android:text="Nomor Telepon"
+            style="@style/FormLabel"/>
+
+        <EditText
+            android:id="@+id/etTelepon"
+            style="@style/FormInput"
+            android:hint="Contoh: 081234567890"
+            android:inputType="phone"/>
 
         <TextView
             android:text="Email"
@@ -73,7 +83,7 @@
         <EditText
             android:id="@+id/etEmail"
             style="@style/FormInput"
-            android:hint="Enter your email address"
+            android:hint="Masukkan alamat email"
             android:inputType="textEmailAddress"/>
 
         <TextView
@@ -83,27 +93,17 @@
         <EditText
             android:id="@+id/etPassword"
             style="@style/FormInput"
-            android:hint="Create a password"
-            android:inputType="textPassword"/>
-
-        <TextView
-            android:text="Confirm Password"
-            style="@style/FormLabel"/>
-
-        <EditText
-            android:id="@+id/etConfirmPassword"
-            style="@style/FormInput"
-            android:hint="Confirm your password"
+            android:hint="Buat password"
             android:inputType="textPassword"/>
 
         <Button
             android:id="@+id/btnRegister"
             android:layout_width="match_parent"
             android:layout_height="54dp"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="16dp"
             android:background="@drawable/bg_button"
             android:backgroundTint="@null"
-            android:text="Create Account"
+            android:text="Daftar Sekarang"
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:textSize="14sp"
@@ -114,13 +114,13 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="horizontal"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="20dp">
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="24dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Already have an account? "
+                android:text="Sudah punya akun? "
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:fontFamily="@font/poppins_regular"/>

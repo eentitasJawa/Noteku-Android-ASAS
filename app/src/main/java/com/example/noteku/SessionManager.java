@@ -5,39 +5,46 @@ import android.content.SharedPreferences;
 
 public class SessionManager {
 
-    private static final String PREF_NAME = "NoteKuSession";
-    private static final String KEY_USER_ID = "user_id";
-    private static final String KEY_EMAIL = "email";
-
-    private final SharedPreferences preferences;
+    private SharedPreferences preferences;
+    private SharedPreferences.Editor editor;
 
     public SessionManager(Context context) {
         preferences = context.getSharedPreferences(
-                PREF_NAME,
+                "NoteKuSession",
                 Context.MODE_PRIVATE
         );
+
+        editor = preferences.edit();
     }
 
-    public void createSession(int userId, String email) {
-        preferences.edit()
-                .putInt(KEY_USER_ID, userId)
-                .putString(KEY_EMAIL, email)
-                .apply();
+    public void createSession(long userId, String username) {
+        editor.putBoolean("isLogin", true);
+        editor.putLong("userId", userId);
+        editor.putString("username", username);
+        editor.apply();
+    }
+
+    // Untuk kompatibilitas dengan pemanggilan lama
+    public void createSession(String username) {
+        editor.putBoolean("isLogin", true);
+        editor.putString("username", username);
+        editor.apply();
     }
 
     public boolean isLoggedIn() {
-        return preferences.getInt(KEY_USER_ID, -1) != -1;
+        return preferences.getBoolean("isLogin", false);
     }
 
-    public int getUserId() {
-        return preferences.getInt(KEY_USER_ID, -1);
+    public String getUsername() {
+        return preferences.getString("username", "");
     }
 
-    public String getEmail() {
-        return preferences.getString(KEY_EMAIL, "");
+    public long getUserId() {
+        return preferences.getLong("userId", -1);
     }
 
     public void logout() {
-        preferences.edit().clear().apply();
+        editor.clear();
+        editor.apply();
     }
 }

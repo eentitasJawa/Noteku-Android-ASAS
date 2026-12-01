@@ -28,34 +28,34 @@
             android:textColor="@color/moss"
             android:textSize="13sp"
             android:fontFamily="@font/poppins_regular"
-            android:layout_marginBottom="40dp"/>
+            android:layout_marginBottom="36dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Welcome Back!"
             android:textColor="@color/text_primary"
-            android:textSize="25sp"
+            android:textSize="24sp"
             android:fontFamily="@font/poppins_semibold"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Login to continue to your account."
+            android:text="Login untuk melanjutkan ke akun Anda."
             android:textColor="@color/text_secondary"
             android:textSize="12sp"
             android:fontFamily="@font/poppins_regular"
-            android:layout_marginBottom="28dp"/>
+            android:layout_marginBottom="24dp"/>
 
         <TextView
-            android:text="Email"
+            android:text="Username atau Email"
             style="@style/FormLabel"/>
 
         <EditText
             android:id="@+id/etLogin"
             style="@style/FormInput"
-            android:hint="Enter your email address"
-            android:inputType="textEmailAddress"/>
+            android:hint="Masukkan username atau email"
+            android:inputType="text"/>
 
         <TextView
             android:text="Password"
@@ -64,14 +64,14 @@
         <EditText
             android:id="@+id/etPassword"
             style="@style/FormInput"
-            android:hint="Enter your password"
+            android:hint="Masukkan password"
             android:inputType="textPassword"/>
 
         <Button
             android:id="@+id/btnLogin"
             android:layout_width="match_parent"
             android:layout_height="54dp"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="20dp"
             android:background="@drawable/bg_button"
             android:backgroundTint="@null"
             android:text="Login"
@@ -85,12 +85,12 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="horizontal"
-            android:layout_marginTop="24dp">
+            android:layout_marginTop="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Don't have an account? "
+                android:text="Belum punya akun? "
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:fontFamily="@font/poppins_regular"/>
@@ -99,7 +99,7 @@
                 android:id="@+id/tvRegister"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Register"
+                android:text="Daftar"
                 android:textColor="@color/evergreen"
                 android:textSize="12sp"
                 android:fontFamily="@font/poppins_bold"

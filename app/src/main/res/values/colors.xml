@@ -13,4 +13,7 @@
 
     <color name="button_green">#245C45</color>
     <color name="button_green_pressed">#194532</color>
+
+    <color name="danger">#B94242</color>
+    <color name="danger_pressed">#963232</color>
 </resources>

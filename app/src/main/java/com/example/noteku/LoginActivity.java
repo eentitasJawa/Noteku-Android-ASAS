@@ -2,7 +2,6 @@ package com.example.noteku;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Patterns;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -12,7 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class LoginActivity extends AppCompatActivity {
 
-    private EditText etEmail, etPassword;
+    private EditText etLogin, etPassword;
     private Button btnLogin;
     private TextView tvRegister;
 
@@ -34,9 +33,8 @@ public class LoginActivity extends AppCompatActivity {
 
         databaseHelper = new DatabaseHelper(this);
 
-        etEmail = findViewById(R.id.etLogin);
+        etLogin = findViewById(R.id.etLogin);
         etPassword = findViewById(R.id.etPassword);
-
         btnLogin = findViewById(R.id.btnLogin);
         tvRegister = findViewById(R.id.tvRegister);
 
@@ -44,39 +42,27 @@ public class LoginActivity extends AppCompatActivity {
 
         tvRegister.setOnClickListener(v -> {
             startActivity(new Intent(this, RegisterActivity.class));
-            finish();
         });
     }
 
     private void loginUser() {
-        String email = etEmail.getText()
-                .toString().trim().toLowerCase();
-
+        String identifier = etLogin.getText().toString().trim();
         String password = etPassword.getText().toString();
 
-        if (email.isEmpty() || password.isEmpty()) {
+        if (identifier.isEmpty() || password.isEmpty()) {
             Toast.makeText(this,
-                    "Email dan password wajib diisi",
+                    "Username/Email dan password wajib diisi",
                     Toast.LENGTH_SHORT).show();
             return;
         }
 
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()
-                || !email.endsWith("@email.com")) {
-            etEmail.setError("Gunakan email dengan akhiran @email.com");
-            return;
-        }
+        boolean loginValid = databaseHelper.checkLogin(identifier, password);
 
-        String passwordHash =
-                DatabaseHelper.hashPassword(password);
+        if (loginValid) {
+            long userId = databaseHelper.getUserId(identifier);
+            String actualUsername = databaseHelper.getActualUsername(identifier);
 
-        int userId = databaseHelper.loginUser(
-                email,
-                passwordHash
-        );
-
-        if (userId != -1) {
-            sessionManager.createSession(userId, email);
+            sessionManager.createSession(userId, actualUsername);
 
             Toast.makeText(this,
                     "Login berhasil!",
@@ -86,7 +72,7 @@ public class LoginActivity extends AppCompatActivity {
 
         } else {
             Toast.makeText(this,
-                    "Email atau password salah",
+                    "Username/Email atau password salah",
                     Toast.LENGTH_SHORT).show();
         }
     }
